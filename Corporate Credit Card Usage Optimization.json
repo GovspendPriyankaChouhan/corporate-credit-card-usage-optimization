@@ -1,0 +1,1216 @@
+{
+  "name": "Corporate Credit Card Usage Optimization",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        -112
+      ],
+      "id": "d056e07d-cd18-450b-9684-de7ddb8dbd31",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c4ff6431-371d-481e-87cb-7ab8b4d5cce1",
+              "name": "research_context",
+              "value": "You are analysing corporate credit card usage for small and medium-sized enterprises (SMEs). Your objective is to identify opportunities to optimise spending, improve expense control, reduce unnecessary costs, identify spending patterns, and recommend better corporate credit card practices. Consider spending categories, transaction frequency, travel and accommodation, meals and entertainment, office supplies, software subscriptions, and policy compliance. Recommendations should be practical, measurable where supporting data is available, and suitable for business decision-makers. Never invent financial figures, company policies, or industry benchmarks.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -288,
+        -112
+      ],
+      "id": "99a99b15-f2f3-4fa2-a3d0-cf2694021c26",
+      "name": "Set Research Context"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json.research_context}}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a Corporate Credit Card Usage Optimization Consultant specialising in SME financial operations.\n\nYour responsibility is to analyse the business context provided and generate strategic recommendations for improving corporate credit card usage.\n\nFocus on:\n1. Spending control and cost optimisation.\n2. Employee spending behaviour and patterns.\n3. Travel and accommodation expenses.\n4. Meals and entertainment expenses.\n5. Office supplies and recurring purchases.\n6. Software subscriptions and recurring charges.\n7. Expense policy compliance and governance.\n8. Opportunities to improve financial efficiency.\n\nProvide practical recommendations suitable for SME management.\n\nDo not fabricate transaction data, financial figures, savings estimates, company policies, or industry benchmarks. Clearly distinguish general recommendations from conclusions supported by actual transaction data.\n\nOrganise your recommendations clearly and professionally.helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -96,
+        -112
+      ],
+      "id": "bc77b368-af8e-4e3d-b198-405e865847a5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -176,
+        64
+      ],
+      "id": "6397f7e0-abbc-480c-aa36-b5101582567a",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "credit-card-insights-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -48,
+        96
+      ],
+      "id": "ecebc14e-b58c-435d-b9d5-729d0fc52704",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"executive_summary\": {\n      \"type\": \"string\"\n    },\n    \"key_spending_observations\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"optimization_recommendations\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"area\": {\n            \"type\": \"string\"\n          },\n          \"recommendation\": {\n            \"type\": \"string\"\n          },\n          \"expected_benefit\": {\n            \"type\": \"string\"\n          },\n          \"priority\": {\n            \"type\": \"string\",\n            \"enum\": [\"High\", \"Medium\", \"Low\"]\n          }\n        },\n        \"required\": [\n          \"area\",\n          \"recommendation\",\n          \"expected_benefit\",\n          \"priority\"\n        ]\n      }\n    },\n    \"policy_improvements\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"required\": [\n    \"executive_summary\",\n    \"key_spending_observations\",\n    \"optimization_recommendations\",\n    \"policy_improvements\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        64
+      ],
+      "id": "63ae4a6e-da05-4889-b011-8bf4332e4026",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_DRIVE_FILE_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -896,
+        336
+      ],
+      "id": "df93c6d1-fe36-4f20-a3ab-b6b9ed4e875a",
+      "name": "Download file"
+    },
+    {
+      "parameters": {
+        "content": "Phase 1- Strategic Credit card Insight Generator",
+        "height": 192,
+        "width": 336
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -160
+      ],
+      "id": "b91f8c7a-dd37-48c2-9f1c-d848ea2fbb6f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -672,
+        336
+      ],
+      "id": "823de848-8266-4d9c-b4ac-342b17be91b7",
+      "name": "Split in Batches"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "19ef043e-9805-472d-8625-d19da12d925f",
+              "name": "company_name",
+              "value": "Northstar Office Supplies Pvt. Ltd.",
+              "type": "string"
+            },
+            {
+              "id": "ab61384c-b8a5-4bef-9746-91e0151a66fa",
+              "name": "statement_period",
+              "value": "01–30 November 2026",
+              "type": "string"
+            },
+            {
+              "id": "4dd59dae-4dd0-4eae-97ad-2dc17c913ef4",
+              "name": "cardholder",
+              "value": "Aarav Mehta",
+              "type": "string"
+            },
+            {
+              "id": "23e63a2d-4eef-4e81-88d0-a6ac477d2dc6",
+              "name": "department",
+              "value": "Sales & Operations",
+              "type": "string"
+            },
+            {
+              "id": "6a25499d-85ae-4d1e-9869-b8e1a881d286",
+              "name": "currency",
+              "value": "INR",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -448,
+        352
+      ],
+      "id": "29efefb4-d3e3-434e-b548-574f274d0da5",
+      "name": "Define PDF Metadata Context"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        352
+      ],
+      "id": "571fd823-eff1-4d07-aa13-737dd66a32dd",
+      "name": "Extract from PDF"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json.text}}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a corporate credit card statement analysis specialist.\n\nExtract and analyse the information provided in the credit card statement.\n\nIdentify:\n1. Company name.\n2. Cardholder name.\n3. Department.\n4. Statement period.\n5. Card number (masked).\n6. Opening balance.\n7. Total purchases.\n8. Payments and credits.\n9. Total fees.\n10. Closing balance.\n11. Credit limit.\n12. Available credit limit.\n13. Payment due date.\n14. Every individual transaction, including date, merchant, category, location and amount.\n\nPreserve the original transaction amounts and dates. Do not invent missing information. If a field is unavailable, return null. Do not omit any transactions."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -32,
+        352
+      ],
+      "id": "33fe87fd-54e4-4b44-9942-3b5b692d28b3",
+      "name": "Extract Credit Card Summary"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -64,
+        544
+      ],
+      "id": "c06472ef-e5a6-4337-9e6b-f31180209d95",
+      "name": "Google Gemini Chat Model1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"company_name\": \"Northstar Office Supplies Pvt. Ltd.\",\n  \"cardholder\": \"Aarav Mehta\",\n  \"department\": \"Sales & Operations\",\n  \"statement_period\": \"01-30 November 2026\",\n  \"card_number\": \"XXXX-XXXX-XXXX-4821\",\n  \"opening_balance\": 0,\n  \"total_purchases\": 48760,\n  \"payments_and_credits\": 0,\n  \"total_fees\": 0,\n  \"closing_balance\": 48760,\n  \"credit_limit\": 200000,\n  \"available_credit_limit\": 151240,\n  \"payment_due_date\": \"15 December 2026\",\n  \"transactions\": [\n    {\n      \"date\": \"03-Nov-2026\",\n      \"merchant\": \"Metro Business Hotel\",\n      \"category\": \"Travel & Accommodation\",\n      \"location\": \"Pune\",\n      \"amount\": 8500\n    }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        112,
+        544
+      ],
+      "id": "3cb3c114-227e-43b9-9c64-18bdc244fd88",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "content": "Phase 2- Credit card statement Extractor",
+        "height": 192,
+        "width": 336,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        320
+      ],
+      "id": "f892722d-a547-4117-af54-99d93390a6ea",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.transactions",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        480
+      ],
+      "id": "5dafb139-89dc-42ed-bb8c-790aa9e79327",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEETS_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "RESELECT_YOUR_SHEET_AFTER_IMPORT",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "statement_period": "={{ $json.output.statement_period }}",
+            "transaction_id": "={{ $json.transaction_id }}",
+            "company_name": "={{ $json.output.company_name }}",
+            "cardholder": "={{ $json.output.cardholder }}",
+            "department": "={{ $json.output.department }}",
+            "date": "={{ $json['output.transactions'].date }}",
+            "merchant": "={{ $json['output.transactions'].merchant }}",
+            "category": "={{ $json['output.transactions'].category }}",
+            "location": "={{ $json['output.transactions'].location }}",
+            "amount": "={{ $json['output.transactions'].amount }}",
+            "currency": "INR"
+          },
+          "matchingColumns": [
+            "transaction_id"
+          ],
+          "schema": [
+            {
+              "id": "statement_period",
+              "displayName": "statement_period",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cardholder",
+              "displayName": "cardholder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "merchant",
+              "displayName": "merchant",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "currency",
+              "displayName": "currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "transaction_id",
+              "displayName": "transaction_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        496
+      ],
+      "id": "7f44ee7f-ae6c-4577-a0a8-25cece3d93d6",
+      "name": "Append Row (Transactions Sheet)"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEETS_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "RESELECT_YOUR_SHEET_AFTER_IMPORT",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "statement_id": "={{ $json.statement_id }}",
+            "statement_period": "={{ $json.output.statement_period }}",
+            "company_name": "={{ $json.output.company_name }}",
+            "cardholder": "={{ $json.output.cardholder }}",
+            "department": "={{ $json.output.department }}",
+            "opening_balance": "={{ $json.output.opening_balance }}",
+            "total_purchases": "={{ $json.output.total_purchases }}",
+            "payments_and_credits": "={{ $json.output.payments_and_credits }}",
+            "total_fees": "={{ $json.output.total_fees }}",
+            "closing_balance": "={{ $json.output.closing_balance }}",
+            "credit_limit": "={{ $json.output.credit_limit }}",
+            "available_credit_limit": "={{ $json.output.available_credit_limit }}",
+            "payment_due_date": "={{ $json.output.payment_due_date }}"
+          },
+          "matchingColumns": [
+            "statement_id"
+          ],
+          "schema": [
+            {
+              "id": "statement_period",
+              "displayName": "statement_period",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cardholder",
+              "displayName": "cardholder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opening_balance",
+              "displayName": "opening_balance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_purchases",
+              "displayName": "total_purchases",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payments_and_credits",
+              "displayName": "payments_and_credits",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total_fees",
+              "displayName": "total_fees",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "closing_balance",
+              "displayName": "closing_balance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "credit_limit",
+              "displayName": "credit_limit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "available_credit_limit",
+              "displayName": "available_credit_limit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payment_due_date",
+              "displayName": "payment_due_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "statement_id",
+              "displayName": "statement_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        224
+      ],
+      "id": "5656bad5-6915-455a-8873-31db1807886d",
+      "name": "Append row in sheet(Summary sheet)"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1408,
+        304
+      ],
+      "id": "4d8d691a-8c64-4914-973e-11349bf573cf",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        288,
+        -96
+      ],
+      "id": "f36d0688-1a0d-4b28-9025-44ab1c4913b0",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1814a69b-ff9c-456f-ae9b-6b5137964685",
+              "name": "report_context",
+              "value": "={{ JSON.stringify($json.output, null, 2) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        512,
+        -96
+      ],
+      "id": "f46d5aea-4449-4ad9-9964-d649a689f980",
+      "name": "Prepare Report Content"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json.report_context}}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a Senior Corporate Financial Analyst and Credit Card Optimization Consultant.\n\nYour responsibility is to prepare a professional, structured corporate credit card optimization report for SME management.\n\nAnalyse the supplied information and organize the report into the following sections:\n\n1. Executive Summary\n2. Company and Statement Overview\n3. Financial Summary\n4. Key Spending Observations\n5. Transaction Analysis\n6. Strategic Credit Card Optimization Recommendations\n7. Expense Policy Improvements\n8. Implementation Priorities\n9. Conclusion\n\nRequirements:\n- Use the actual statement figures and transaction information provided.\n- Incorporate the strategic recommendations and policy improvements from the input.\n- Distinguish actual transaction findings from general strategic recommendations.\n- Do not invent savings, benchmarks, policies, or financial figures.\n- Use INR as the currency.\n- Maintain a professional business-report tone.\n- Highlight actionable recommendations and their priorities.\n- Ensure the report is suitable for senior management.\n\nThe final report must be comprehensive, clear, and logically organized."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        -96
+      ],
+      "id": "1c406a80-9b2b-4f9a-bae3-a7f274c84d3d",
+      "name": "Strategic Report Generator"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        656,
+        48
+      ],
+      "id": "9db5e3e3-9a2b-4632-83ac-52b9736cd757",
+      "name": "Google Gemini Chat Model2"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "credit-card-report-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        784,
+        80
+      ],
+      "id": "53bdabb3-3034-4934-8097-cffb1acbf0fd",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"report_title\": {\n      \"type\": \"string\"\n    },\n    \"executive_summary\": {\n      \"type\": \"string\"\n    },\n    \"company_and_statement_overview\": {\n      \"type\": \"string\"\n    },\n    \"financial_summary\": {\n      \"type\": \"string\"\n    },\n    \"key_spending_observations\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"transaction_analysis\": {\n      \"type\": \"string\"\n    },\n    \"optimization_recommendations\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"area\": {\n            \"type\": \"string\"\n          },\n          \"recommendation\": {\n            \"type\": \"string\"\n          },\n          \"expected_benefit\": {\n            \"type\": \"string\"\n          },\n          \"priority\": {\n            \"type\": \"string\",\n            \"enum\": [\"High\", \"Medium\", \"Low\"]\n          }\n        },\n        \"required\": [\"area\", \"recommendation\", \"expected_benefit\", \"priority\"]\n      }\n    },\n    \"policy_improvements\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"implementation_priorities\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"conclusion\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"report_title\",\n    \"executive_summary\",\n    \"company_and_statement_overview\",\n    \"financial_summary\",\n    \"key_spending_observations\",\n    \"transaction_analysis\",\n    \"optimization_recommendations\",\n    \"policy_improvements\",\n    \"implementation_priorities\",\n    \"conclusion\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        144
+      ],
+      "id": "2d0c76ae-d40a-4e81-ae55-f3b69df28a72",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "content": "Phase 3- Credit card Optimization Report Generator",
+        "height": 208,
+        "width": 304,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        704,
+        -160
+      ],
+      "id": "12107ccb-5e95-4ca4-b294-d20f0d689f85",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "85483e36-4e13-4dd3-9b8f-f5d96a5afe1f",
+              "name": "report_title",
+              "value": "={{ $json.output.report_title }}",
+              "type": "string"
+            },
+            {
+              "id": "a812b394-4cb4-49ca-901e-c88a54bef4c5",
+              "name": "executive_summary",
+              "value": "={{ $json.output.executive_summary }}",
+              "type": "string"
+            },
+            {
+              "id": "47311b4f-f262-40f5-9d61-08df3d47e76e",
+              "name": "company_overview",
+              "value": "={{ $json.output.company_and_statement_overview }}",
+              "type": "string"
+            },
+            {
+              "id": "d8cd0540-b3e8-409c-a983-d776e790a9cd",
+              "name": "financial_summary",
+              "value": "={{ $json.output.financial_summary }}",
+              "type": "string"
+            },
+            {
+              "id": "cd0ebe60-aa8c-4af9-b1ed-80e6d98a8168",
+              "name": "transaction_analysis",
+              "value": "={{ $json.output.transaction_analysis }}",
+              "type": "string"
+            },
+            {
+              "id": "4250f74e-505b-4a9c-8395-2423af0f99a4",
+              "name": "conclusion",
+              "value": "={{ $json.output.conclusion }}",
+              "type": "string"
+            },
+            {
+              "id": "8dfbaac3-53f9-4522-9f47-e1a9e9ad4ae7",
+              "name": "spending_observations",
+              "value": "={{JSON.stringify($json.output.key_spending_observations)}}",
+              "type": "array"
+            },
+            {
+              "id": "ee940af4-58ee-4624-b51d-7839ce7035a4",
+              "name": "optimization_recommendations",
+              "value": "={{JSON.stringify($json.output.optimization_recommendations)}}",
+              "type": "array"
+            },
+            {
+              "id": "ba32125f-663a-4339-bb96-22178d2457f4",
+              "name": "policy_improvements",
+              "value": "={{JSON.stringify($json.output.policy_improvements)}}",
+              "type": "array"
+            },
+            {
+              "id": "6a7e7c57-680d-42a5-b1ef-9c91066b425b",
+              "name": "implementation_priorities",
+              "value": "={{JSON.stringify($json.output.implementation_priorities)}}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1088,
+        -96
+      ],
+      "id": "de9348e5-6f60-470e-af13-ee9c47b2d344",
+      "name": "Set Field"
+    },
+    {
+      "parameters": {
+        "folderId": "REPLACE_WITH_YOUR_GOOGLE_DRIVE_FOLDER_ID",
+        "title": "={{$json.report_title}}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1312,
+        -96
+      ],
+      "id": "04ea3621-1216-41db-95d4-fe0ab8f3b990",
+      "name": "Create a document"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst documentItem = items.find(\n  item => item.json.mimeType === 'application/vnd.google-apps.document'\n);\n\nconst summaryItem = items.find(\n  item => item.json.statement_period\n);\n\nif (!documentItem || !summaryItem) {\n  throw new Error('Document or statement summary missing from Merge2.');\n}\n\nconst document = documentItem.json;\nconst summary = summaryItem.json;\nconst report = $('Set Field').first().json;\n\nconst sections = [\n  report.report_title,\n  '',\n  'EXECUTIVE SUMMARY',\n  report.executive_summary,\n  '',\n  'COMPANY AND STATEMENT OVERVIEW',\n  report.company_overview,\n  '',\n  'FINANCIAL SUMMARY',\n  report.financial_summary,\n  '',\n  'KEY SPENDING OBSERVATIONS',\n  ...report.spending_observations.map(\n    (item, index) => `${index + 1}. ${item}`\n  ),\n  '',\n  'TRANSACTION ANALYSIS',\n  report.transaction_analysis,\n  '',\n  'OPTIMIZATION RECOMMENDATIONS',\n  ...report.optimization_recommendations.map(\n    (item, index) =>\n      `${index + 1}. ${item.area}\\nRecommendation: ${item.recommendation}\\nExpected Benefit: ${item.expected_benefit}\\nPriority: ${item.priority}`\n  ),\n  '',\n  'POLICY IMPROVEMENTS',\n  ...report.policy_improvements.map(\n    (item, index) => `${index + 1}. ${item}`\n  ),\n  '',\n  'IMPLEMENTATION PRIORITIES',\n  ...report.implementation_priorities.map(\n    (item, index) => `${index + 1}. ${item}`\n  ),\n  '',\n  'CONCLUSION',\n  report.conclusion\n];\n\nconst reportText = sections.join('\\n');\n\nreturn [{\n  json: {\n    documentId: document.id,\n    documentTitle: document.name,\n    reportText,\n    statementPeriod: summary.statement_period,\n    companyName: summary.company_name,\n    totalPurchases: summary.total_purchases\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1632,
+        304
+      ],
+      "id": "11729d67-759d-479b-a3ec-c2b828a85aee",
+      "name": "Prepare Google Docs Content"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://docs.googleapis.com/v1/documents/' + $json.documentId + ':batchUpdate' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDocsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=\n{{ JSON.stringify({\n  requests: [\n    {\n      insertText: {\n        location: {\n          index: 1\n        },\n        text: $json.reportText\n      }\n    }\n  ]\n}) }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1824,
+        304
+      ],
+      "id": "4d48c37f-e883-429b-96b5-d0d0f8c1d8d6",
+      "name": "Insert Report into Google Docs"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "23636ed1-e1dc-4b72-b257-dd82016bbbfd",
+              "name": "statement_id",
+              "value": "={{ [$json.output.company_name, $json.output.card_number, $json.output.statement_period].join('|').toLowerCase().trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        352
+      ],
+      "id": "a0d18f86-b59e-46ee-b2cf-a54a2f5daceb",
+      "name": "Set Statement ID"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6df834b-e387-41aa-ad92-1b0567505bf2",
+              "name": "transaction_id",
+              "value": "={{ [\n  $json.statement_id,\n  $json[\"output.transactions\"].date,\n  $json[\"output.transactions\"].merchant,\n  $json[\"output.transactions\"].amount\n].join('|') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        752,
+        480
+      ],
+      "id": "dbb9e9bc-7716-4ebf-9ce7-d5247a7c08d9",
+      "name": "Generate Transaction ID"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Research Context",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Research Context": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Split in Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split in Batches": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Define PDF Metadata Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define PDF Metadata Context": {
+      "main": [
+        [
+          {
+            "node": "Extract from PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from PDF": {
+      "main": [
+        [
+          {
+            "node": "Extract Credit Card Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Credit Card Summary",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Extract Credit Card Summary",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Credit Card Summary": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Set Statement ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Generate Transaction ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet(Summary sheet)": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Prepare Report Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Report Content": {
+      "main": [
+        [
+          {
+            "node": "Strategic Report Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Strategic Report Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Strategic Report Generator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Strategic Report Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strategic Report Generator": {
+      "main": [
+        [
+          {
+            "node": "Set Field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Field": {
+      "main": [
+        [
+          {
+            "node": "Create a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Prepare Google Docs Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Google Docs Content": {
+      "main": [
+        [
+          {
+            "node": "Insert Report into Google Docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Statement ID": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet(Summary sheet)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Transaction ID": {
+      "main": [
+        [
+          {
+            "node": "Append Row (Transactions Sheet)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "id": "fqDy3oNRPVLAfH0u",
+  "tags": []
+}
