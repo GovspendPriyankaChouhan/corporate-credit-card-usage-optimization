@@ -22,13 +22,16 @@ The workflow also implements duplicate prevention using unique statement and tra
 
 ## Workflow Architecture
 
-The solution consists of three phases:
+The solution consists of three interconnected phases:
+
+![Corporate Credit Card Usage Optimization - n8n Workflow Architecture](n8n%20workflow%20export%20and%20architecture.png)
 
 ### Phase 1 — Strategic Credit Card Insight Generator
 
 Uses Google Gemini AI to establish the strategic analysis context for corporate credit card usage.
 
 Focus areas include:
+
 - Spending control and cost optimization.
 - Employee spending behaviour.
 - Travel and accommodation expenses.
@@ -42,6 +45,7 @@ Focus areas include:
 Processes the credit card statement and extracts structured information.
 
 Key activities:
+
 - Downloads the PDF statement from Google Drive.
 - Extracts text from the PDF.
 - Uses an AI Agent and Structured Output Parser to identify statement details and individual transactions.
@@ -49,20 +53,21 @@ Key activities:
 - Splits individual transactions into separate records.
 - Stores transaction-level information in a Transactions sheet.
 
-**Duplicate prevention:**
+**Duplicate Prevention and Idempotent Processing**
 
-Unique identifiers are generated to support idempotent data processing:
+Unique identifiers are generated to support duplicate prevention:
 
 - `statement_id` identifies a statement using company, masked card number, and statement period.
 - `transaction_id` identifies an individual transaction using its statement identifier, date, merchant, and amount.
 
-Google Sheets uses the Append or Update Row operation to match existing records rather than repeatedly appending duplicates.
+Google Sheets uses the **Append or Update Row** operation to match existing records rather than repeatedly appending duplicates.
 
 ### Phase 3 — Credit Card Optimization Report Generator
 
 Combines strategic insights with extracted statement information to generate a structured report using Google Gemini AI.
 
 The report includes:
+
 - Executive Summary
 - Company and Statement Overview
 - Financial Summary
@@ -77,29 +82,32 @@ The generated report is created in Google Docs.
 
 ## Technology Stack
 
-- **Workflow Automation:** n8n
-- **AI and Analysis:** Google Gemini
-- **Document Processing:** PDF extraction
-- **Cloud Storage:** Google Drive
-- **Data Management:** Google Sheets
-- **Report Generation:** Google Docs
-- **Structured AI Output:** n8n Structured Output Parser
-- **Custom Logic:** JavaScript in n8n Code node
+| Technology | Purpose |
+|---|---|
+| n8n | Workflow automation and orchestration |
+| Google Gemini AI | AI-powered analysis and report generation |
+| Google Drive | Source PDF statement storage |
+| PDF Extraction | Extracting statement text |
+| Google Sheets | Structured statement and transaction data storage |
+| Google Docs | Automated report generation |
+| Structured Output Parser | Enforcing structured AI responses |
+| JavaScript | Custom processing and data transformation in n8n |
 
 ## Sample Data
 
 The project uses a fictional company and dummy corporate credit card statement data for demonstration purposes.
 
-The sample statement contains:
-- Company: Northstar Office Supplies Pvt. Ltd.
-- Statement period: November 2026
-- Cardholder: Aarav Mehta (Sample Employee)
-- Total purchases: INR 48,760
-- Number of transactions: 12
+| Attribute | Sample Value |
+|---|---|
+| Company | Northstar Office Supplies Pvt. Ltd. |
+| Statement Period | November 2026 |
+| Cardholder | Aarav Mehta (Sample Employee) |
+| Total Purchases | INR 48,760 |
+| Number of Transactions | 12 |
 
 No real corporate card or customer financial information is used.
 
-## Validation
+## Validation and Testing
 
 The workflow was executed end-to-end and tested by processing the same statement again.
 
