@@ -1,8 +1,10 @@
 # Corporate Credit Card Usage Optimization
 
-An end-to-end workflow automation project built with **n8n, Google Gemini AI, Google Drive, Google Sheets, and Google Docs** to automate corporate credit card statement processing and generate actionable spending optimization reports.
+**An AI-powered financial workflow automation project built using n8n, Google Gemini AI, Google Drive, Google Sheets, and Google Docs.**
 
-## Project Overview
+Automates corporate credit card statement extraction, transaction processing, spending analysis, duplicate prevention, and management report generation.
+
+## 1. Project Overview
 
 Businesses receive corporate credit card statements containing transaction-level information that must be extracted, organized, analysed, and reviewed.
 
@@ -10,7 +12,7 @@ This project automates that process through a three-phase n8n workflow. It extra
 
 The workflow also implements duplicate prevention using unique statement and transaction identifiers.
 
-## Business Objectives
+## 2. Business Objectives
 
 - Automate corporate credit card statement extraction.
 - Reduce manual data entry and repetitive reporting.
@@ -20,7 +22,7 @@ The workflow also implements duplicate prevention using unique statement and tra
 - Generate structured reports for management review.
 - Prevent duplicate records when the same statement is processed again.
 
-## Workflow Architecture
+## 3. Workflow Architecture
 
 The solution consists of three interconnected phases:
 
@@ -30,7 +32,7 @@ The solution consists of three interconnected phases:
 
 Uses Google Gemini AI to establish the strategic analysis context for corporate credit card usage.
 
-Focus areas include:
+Focus areas:
 
 - Spending control and cost optimization.
 - Employee spending behaviour.
@@ -80,7 +82,7 @@ The report includes:
 
 The generated report is created in Google Docs.
 
-## Technology Stack
+## 4. Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -88,12 +90,12 @@ The generated report is created in Google Docs.
 | Google Gemini AI | AI-powered analysis and report generation |
 | Google Drive | Source PDF statement storage |
 | PDF Extraction | Extracting statement text |
-| Google Sheets | Structured statement and transaction data storage |
+| Google Sheets | Structured statement and transaction storage |
 | Google Docs | Automated report generation |
 | Structured Output Parser | Enforcing structured AI responses |
-| JavaScript | Custom processing and data transformation in n8n |
+| JavaScript | Custom processing and data transformation |
 
-## Sample Data
+## 5. Sample Data
 
 The project uses a fictional company and dummy corporate credit card statement data for demonstration purposes.
 
@@ -105,9 +107,19 @@ The project uses a fictional company and dummy corporate credit card statement d
 | Total Purchases | INR 48,760 |
 | Number of Transactions | 12 |
 
+**[View Sample Corporate Credit Card Statement (PDF)](sample-data/sample_corporate_credit_card_statement.pdf)**
+
 No real corporate card or customer financial information is used.
 
-## Validation and Testing
+## 6. Generated Output
+
+The workflow generates a structured corporate credit card optimization report in Google Docs.
+
+The report presents financial information, spending observations, optimization recommendations, policy improvements, and implementation priorities.
+
+**[View Sample Credit Card Optimization Report (PDF)](outputs/corporate_credit_card_optimization_report.pdf)**
+
+## 7. Validation and Testing
 
 The workflow was executed end-to-end and tested by processing the same statement again.
 
@@ -115,12 +127,23 @@ The duplicate-prevention test confirmed that existing statement and transaction 
 
 The workflow also successfully generated and populated a Google Docs optimization report.
 
-## Repository Contents
+## 8. Repository Contents
 
-- `Corporate Credit Card Usage Optimization.json` — exported n8n workflow.
-- `n8n workflow export and architecture.png` — workflow architecture screenshot.
+```text
+corporate-credit-card-usage-optimization/
+│
+├── README.md
+├── Corporate Credit Card Usage Optimization.json
+├── n8n workflow export and architecture.png
+│
+├── sample-data/
+│   └── sample_corporate_credit_card_statement.pdf
+│
+└── outputs/
+    └── corporate_credit_card_optimization_report.pdf
+```
 
-## Setup and Usage
+## 9. Setup and Usage
 
 1. Import the workflow JSON into your n8n instance.
 2. Configure your own Google Gemini credentials.
@@ -132,6 +155,10 @@ The workflow also successfully generated and populated a Google Docs optimizatio
 
 **Important:** The exported workflow is provided as a template. You must configure your own credentials and Google resource references before running it. Never upload API keys, access tokens, or private credentials to a public repository.
 
-## Project Outcome
+## 10. Project Outcome
 
 This project demonstrates how workflow automation and AI can be combined to transform an otherwise manual financial reporting process into a structured, repeatable workflow — from PDF statement extraction to transaction-level data management and management-ready reporting.
+
+---
+
+**Built with n8n, Google Gemini AI, and Google Workspace.**
